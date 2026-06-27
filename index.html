@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emerald Digital Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="shell">
+    <section id="login-screen" class="screen active">
+      <div class="hero-wrap">
+        <div class="login-card glass">
+          <div class="brand-mark">EDA</div>
+          <h1>Emerald Digital Academy</h1>
+          <p class="credit">Created by Jacinta Njideka Ewuzie</p>
+          <div class="rules">
+            <strong>Executive Premium Group</strong>
+            <span>100 questions · 60 minutes · auto-submit at 00:00</span>
+          </div>
+          <form id="login-form" class="login-form">
+            <label>
+              <span>Full Name</span>
+              <input id="candidate-name" type="text" placeholder="Enter full name" required />
+            </label>
+            <label>
+              <span>Cadre</span>
+              <select id="cadre-select" required></select>
+            </label>
+            <label>
+              <span>Access Code</span>
+              <input id="access-code" type="password" placeholder="Enter access code" required />
+            </label>
+            <button id="start-btn" type="submit" class="btn btn-primary btn-block">Start Examination</button>
+          </form>
+          <p id="login-message" class="message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam-screen" class="screen">
+      <header class="exam-header glass">
+        <div class="header-left">
+          <h2>Emerald Digital Academy</h2>
+          <p class="credit small">Created by Jacinta Njideka Ewuzie</p>
+          <div class="exam-meta">
+            <span id="candidate-chip" class="chip"></span>
+            <span id="cadre-chip" class="chip"></span>
+            <span id="mode-chip" class="chip"></span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div id="timer" class="timer">60:00</div>
+          <button id="submit-btn" class="btn btn-submit" type="button">Submit</button>
+        </div>
+      </header>
+
+      <main class="exam-layout">
+        <section class="question-column">
+          <div class="question-card">
+            <div class="question-topline">
+              <div class="question-metrics">
+                <span id="question-position"></span>
+                <span id="stack-label" class="stack-label"></span>
+              </div>
+              <div class="status-metrics">
+                <span id="answered-count"></span>
+                <span id="remaining-count"></span>
+              </div>
+            </div>
+            <h3 id="question-text" class="question-text"></h3>
+            <div id="options-list" class="options-list"></div>
+          </div>
+
+          <div class="nav-row">
+            <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
+            <button id="flag-btn" class="btn btn-warning" type="button">Flag</button>
+            <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+          </div>
+        </section>
+
+        <aside class="palette-panel glass">
+          <div class="palette-head">
+            <h3>Question Palette</h3>
+            <p>Blue current · Green answered · Yellow flagged/visited · Grey unanswered</p>
+          </div>
+          <div id="palette-grid" class="palette-grid"></div>
+        </aside>
+      </main>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="result-card glass">
+        <h2>Exam Submitted</h2>
+        <p class="credit small">Created by Jacinta Njideka Ewuzie</p>
+        <div id="result-summary" class="result-summary"></div>
+        <div id="breakdown" class="breakdown"></div>
+        <div class="result-actions">
+          <button id="review-btn" class="btn btn-primary" type="button">Review Answers</button>
+          <button id="retake-btn" class="btn btn-secondary" type="button">Retake</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="review-screen" class="screen">
+      <header class="exam-header glass">
+        <div class="header-left">
+          <h2>Review Answers</h2>
+          <p class="credit small">Created by Jacinta Njideka Ewuzie</p>
+        </div>
+        <div class="header-right">
+          <button id="back-results-btn" class="btn btn-secondary" type="button">Back to Results</button>
+        </div>
+      </header>
+      <main class="review-layout">
+        <section id="review-list" class="review-list"></section>
+      </main>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="question-bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
